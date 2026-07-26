@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Eman Abdel Fattah | Science Teacher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --cyan: #00f0ff;
+            --emerald: #00ff88;
+            --purple: #b829dd;
+            --dark-navy: #0a0e27;
+            --deep-space: #050714;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--deep-space);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ===== Animated Background Canvas ===== */
+        #science-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--cyan);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 8rem 5% 4rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--emerald) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(0, 240, 255, 0.2);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 0.6em;
+            font-weight: 400;
+            color: var(--purple);
+            -webkit-text-fill-color: var(--purple);
+            margin-top: 0.5rem;
+            text-shadow: 0 0 30px rgba(184, 41, 221, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: var(--dark-navy);
+            border: none;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: #fff;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* ===== Floating Elements ===== */
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .floating-icon:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; color: var(--cyan); }
+        .floating-icon:nth-child(2) { top: 60%; right: 10%; animation-delay: 2s; color: var(--emerald); }
+        .floating-icon:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; color: var(--purple); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* ===== Section Styles ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--purple));
+            margin: 1rem auto;
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        /* ===== Glass Cards ===== */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .glass-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .glass-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        /* ===== Subjects Section ===== */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subject-card:nth-child(1) .icon { color: var(--cyan); text-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
+        .subject-card:nth-child(2) .icon { color: var(--emerald); text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+        .subject-card:nth-child(3) .icon { color: var(--purple); text-shadow: 0 0 20px rgba(184, 41, 221, 0.5); }
+
+        .subject-card:nth-child(1):hover { border-color: rgba(0, 240, 255, 0.4); }
+        .subject-card:nth-child(2):hover { border-color: rgba(0, 255, 136, 0.4); }
+        .subject-card:nth-child(3):hover { border-color: rgba(184, 41, 221, 0.4); }
+
+        /* ===== Features Section ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+        }
+
+        .feature-card .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(184, 41, 221, 0.1));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+
+        /* ===== Stats Section ===== */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(184, 41, 221, 0.05));
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        /* ===== Contact Section ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-item:hover {
+            border-color: var(--cyan);
+            transform: translateX(-5px);
+        }
+
+        .contact-info-item i {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--dark-navy);
+            flex-shrink: 0;
+        }
+
+        .contact-info-item div strong {
+            display: block;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-info-item div span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            color: var(--dark-navy);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: rgba(5, 7, 20, 0.95);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 5%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        footer .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* ===== Scroll Animations ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 14, 39, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        /* ===== Custom Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan), var(--purple));
+            border-radius: 4px;
+        }
+
+        /* ===== Neon Glow Text Animation ===== */
+        .glow-text {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(0, 240, 255, 0.3), 0 0 20px rgba(0, 240, 255, 0.2); }
+            to { text-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 255, 136, 0.2); }
+        }
+
+        /* ===== Particle Container ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: particle-float linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== Grades Section ===== */
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grade-card {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grade-card .grade-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+        }
+
+        .grade-card .grade-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .grade-card .grade-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .grade-card .grade-subjects {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grade-card .btn-book {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+
+        .grade-card .btn-book:hover {
+            background: linear-gradient(135deg, var(--cyan), var(--emerald));
+            color: var(--dark-navy);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+        }
+
+        .grade-card:nth-child(1) .grade-number { background: linear-gradient(135deg, #ff6b6b, #ff8e53); -webkit-background-clip: text; }
+        .grade-card:nth-child(2) .grade-number { background: linear-gradient(135deg, #feca57, #ff9f43); -webkit-background-clip: text; }
+        .grade-card:nth-child(3) .grade-number { background: linear-gradient(135deg, #48dbfb, #0abde3); -webkit-background-clip: text; }
+        .grade-card:nth-child(4) .grade-number { background: linear-gradient(135deg, #1dd1a1, #10ac84); -webkit-background-clip: text; }
+        .grade-card:nth-child(5) .grade-number { background: linear-gradient(135deg, #5f27cd, #341f97); -webkit-background-clip: text; }
+        .grade-card:nth-child(6) .grade-number { background: linear-gradient(135deg, #ff9ff3, #f368e0); -webkit-background-clip: text; }
+
+        .subject-card .subject-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .subject-card:hover .subject-img {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .subject-card .icon {
+            display: none;
+        }
+    </style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <!-- Background Canvas for 3D Science Elements -->
+    <canvas id="science-canvas"></canvas>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">EMAN SCIENCE</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#grades">المراحل الدراسية</a></li>
+            <li><a href="#subjects">المواد العلمية</a></li>
+            <li><a href="#features">مميزاتنا</a></li>
+            <li><a href="#stats">إنجازاتنا</a></li>
+            <li><a href="#contact">تواصل معي</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-icon"><i class="fas fa-atom"></i></div>
+        <div class="floating-icon"><i class="fas fa-dna"></i></div>
+        <div class="floating-icon"><i class="fas fa-flask"></i></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> معلمة علوم متخصصة
+            </div>
+            <h1>
+                Miss Eman Abdel Fattah
+                <span>معلمة الكيمياء والفيزياء والأحياء</span>
+            </h1>
+            <p class="hero-subtitle">
+                أهلاً بيكم في عالم العلوم الممتع! هنكتشف سوياً أسرار الكيمياء، 
+                قوانين الفيزياء، وعجائب الأحياء بطريقة تفاعلية ومبتكرة.
+            </p>
+            <div class="hero-buttons">
+                <a href="#subjects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> ابدأ رحلتك العلمية
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> تواصل معي
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Grades Section -->
+    <section id="grades">
+        <div class="section-header reveal">
+            <h2>حجز المراحل الدراسية</h2>
+            <div class="section-line"></div>
+            <p>اختار مرحلتك الدراسية واحجز مكانك الآن في رحلتك العلمية</p>
+        </div>
+        <div class="grades-grid">
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">ابتدائي</span>
+                <div class="grade-number">4</div>
+                <div class="grade-name">الصف الرابع الابتدائي</div>
+                <div class="grade-subjects">علوم عامة · تأسيس قوي</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">ابتدائي</span>
+                <div class="grade-number">5</div>
+                <div class="grade-name">الصف الخامس الابتدائي</div>
+                <div class="grade-subjects">علوم متقدمة · تفاعل وتجارب</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">ابتدائي</span>
+                <div class="grade-number">6</div>
+                <div class="grade-name">الصف السادس الابتدائي</div>
+                <div class="grade-subjects">استعداد للإعدادية · مراجعة شاملة</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">إعدادي</span>
+                <div class="grade-number">1</div>
+                <div class="grade-name">الصف الأول الإعدادي</div>
+                <div class="grade-subjects">كيمياء · فيزياء · أحياء</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">إعدادي</span>
+                <div class="grade-number">2</div>
+                <div class="grade-name">الصف الثاني الإعدادي</div>
+                <div class="grade-subjects">علوم متكاملة · تطبيقات عملية</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+            <div class="glass-card grade-card reveal">
+                <span class="grade-badge">إعدادي</span>
+                <div class="grade-number">3</div>
+                <div class="grade-name">الصف الثالث الإعدادي</div>
+                <div class="grade-subjects">استعداد للثانوي · مراجعة نهائية</div>
+                <a href="#contact" class="btn-book">
+                    <i class="fas fa-calendar-check"></i> احجز مكانك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects">
+        <div class="section-header reveal">
+            <h2>المواد العلمية</h2>
+            <div class="section-line"></div>
+            <p>تعلم العلوم الثلاثة بأسلوب ممتع وتفاعلي مع أحدث التقنيات التعليمية</p>
+        </div>
+        <div class="subjects-grid">
+            <div class="glass-card subject-card reveal">
+                <img src="/mnt/agents/upload/مركبات كيميايه.jpg" alt="مركبات كيميائية" class="subject-img">
+                <div class="icon"><i class="fas fa-flask"></i></div>
+                <h3>الكيمياء</h3>
+                <p>
+                    اكتشف عالم الجزيئات والتفاعلات الكيميائية من خلال تجارب عملية ومحاكاة ثلاثية الأبعاد. 
+                    تعلم كيف تتكون المواد وتتفاعل بطريقة ممتعة ومفهومة.
+                </p>
+            </div>
+            <div class="glass-card subject-card reveal">
+                <img src="/mnt/agents/upload/فزياء.jpg" alt="فيزياء" class="subject-img">
+                <div class="icon"><i class="fas fa-atom"></i></div>
+                <h3>الفيزياء</h3>
+                <p>
+                    افهم قوانين الكون من الجاذبية إلى الكموم. دروس تفاعلية مع رسوم متحركة 
+                    توضح المفاهيم الفيزيائية المعقدة ببساطة ووضوح.
+                </p>
+            </div>
+            <div class="glass-card subject-card reveal">
+                <div class="icon"><i class="fas fa-dna"></i></div>
+                <h3>الأحياء</h3>
+                <p>
+                    رحلة مذهلة داخل جسم الإنسان وعالم الكائنات الحية. تعلم عن الخلايا، 
+                    الجينات، والنظم البيولوجية المعقدة بأسلوب شيق ومبسط.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="section-header reveal">
+            <h2>مميزات التعليم معانا</h2>
+            <div class="section-line"></div>
+            <p>نقدم تجربة تعليمية فريدة تجمع بين التقنية الحديثة والأساليب المبتكرة</p>
+        </div>
+        <div class="features-grid">
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-vr-cardboard"></i></div>
+                <h3>محاكاة ثلاثية الأبعاد</h3>
+                <p>تجارب علمية افتراضية تفاعلية توضح المفاهيم المعقدة بشكل بصري مذهل</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-video"></i></div>
+                <h3>دروس مسجلة HD</h3>
+                <p>مكتبة ضخمة من الدروس المصورة بأعلى جودة متاحة في أي وقت</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-users"></i></div>
+                <h3>مجموعات دراسية</h3>
+                <p>تعلم مع زملائك في بيئة تفاعلية تشجع على المناقشة والتعاون</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+                <h3>تتبع التقدم</h3>
+                <p>لوحة تحكم ذكية تظهر تقدمك الدراسي ونقاط القوة والضعف</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-mobile-alt"></i></div>
+                <h3>تعلم في أي مكان</h3>
+                <p>منصة متجاوبة تعمل على جميع الأجهزة - موبايل، تابلت، أو كمبيوتر</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+                <div class="icon-wrapper"><i class="fas fa-certificate"></i></div>
+                <h3>شهادات إتمام</h3>
+                <p>احصل على شهادات معتمدة عند إتمام كل مرحلة دراسية بنجاح</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" id="stats">
+        <div class="section-header reveal">
+            <h2>إنجازاتنا بالأرقام</h2>
+            <div class="section-line"></div>
+            <p>سنوات من الخبرة والتميز في مجال التعليم العلمي</p>
+        </div>
+        <div class="stats-grid">
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number" data-target="1500">0</div>
+                <div class="stat-label">طالب ناجح</div>
+            </div>
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-label">سنة خبرة</div>
+            </div>
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">درس مسجل</div>
+            </div>
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">% نسبة الرضا</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2>تواصل معي</h2>
+            <div class="section-line"></div>
+            <p>جاهزة لمساعدتك في رحلتك العلمية. تواصل معي الآن!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-form-wrapper reveal">
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" placeholder="رقم الهاتف">
+                    <textarea placeholder="رسالتك..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">
+                        <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+            <div class="contact-info reveal">
+                <div class="contact-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>الموقع</strong>
+                        <span>مصر - متاحة للتعليم أونلاين عالمياً</span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>البريد الإلكتروني</strong>
+                        <span>iman.science@email.com</span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>الهاتف</strong>
+                        <span>+20 123 456 7890</span>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>ساعات العمل</strong>
+                        <span>السبت - الخميس | 9:00 ص - 9:00 م</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">EMAN SCIENCE</div>
+        <p>جميع الحقوق محفوظة © 2026 | Miss Eman Abdel Fattah</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">صُنع بـ <i class="fas fa-heart" style="color: var(--emerald);"></i> للعلم والتعليم</p>
+    </footer>
+
+    <script>
+        // ===== Mobile Menu =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== Navbar Scroll Effect =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== Smooth Scroll =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== Scroll Reveal Animation =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== Counter Animation =====
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-target'));
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(num => counterObserver.observe(num));
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target === 98 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (target === 98 ? '%' : '+');
+                }
+            }, 30);
+        }
+
+        // ===== Contact Form =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> تم الإرسال بنجاح!';
+            btn.style.background = 'linear-gradient(135deg, #00ff88, #00cc6a)';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+
+        // ===== Science Canvas Animation =====
+        const canvas = document.getElementById('science-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Science elements
+        const molecules = [];
+        const atoms = [];
+        const dnaStrands = [];
+        const particles = [];
+
+        // Create molecules
+        for (let i = 0; i < 8; i++) {
+            molecules.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3,
+                size: 20 + Math.random() * 30,
+                atoms: 3 + Math.floor(Math.random() * 4),
+                color: ['#00f0ff', '#00ff88', '#b829dd'][Math.floor(Math.random() * 3)],
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.01
+            });
+        }
+
+        // Create atoms (physics orbits)
+        for (let i = 0; i < 5; i++) {
+            atoms.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.2,
+                vy: (Math.random() - 0.5) * 0.2,
+                size: 40 + Math.random() * 30,
+                electrons: 2 + Math.floor(Math.random() * 4),
+                color: ['#00f0ff', '#00ff88', '#b829dd'][Math.floor(Math.random() * 3)],
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: 0.005 + Math.random() * 0.01
+            });
+        }
+
+        // Create DNA strands
+        for (let i = 0; i < 3; i++) {
+            dnaStrands.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.15,
+                vy: (Math.random() - 0.5) * 0.15,
+                width: 100 + Math.random() * 100,
+                height: 200 + Math.random() * 150,
+                color1: '#00f0ff',
+                color2: '#b829dd',
+                phase: Math.random() * Math.PI * 2,
+                rotSpeed: 0.002 + Math.random() * 0.003
+            });
+        }
+
+        // Create floating particles
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                size: 1 + Math.random() * 3,
+                color: ['#00f0ff', '#00ff88', '#b829dd', '#ffffff'][Math.floor(Math.random() * 4)],
+                opacity: 0.2 + Math.random() * 0.5
+            });
+        }
+
+        function drawMolecule(m) {
+            ctx.save();
+            ctx.translate(m.x, m.y);
+            ctx.rotate(m.rotation);
+
+            // Draw bonds
+            ctx.strokeStyle = m.color + '40';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < m.atoms; i++) {
+                const angle = (i / m.atoms) * Math.PI * 2;
+                const x = Math.cos(angle) * m.size;
+                const y = Math.sin(angle) * m.size;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            // Draw central atom
+            ctx.beginPath();
+            ctx.arc(0, 0, m.size * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = m.color + '60';
+            ctx.fill();
+            ctx.strokeStyle = m.color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw surrounding atoms
+            for (let i = 0; i < m.atoms; i++) {
+                const angle = (i / m.atoms) * Math.PI * 2;
+                const x = Math.cos(angle) * m.size;
+                const y = Math.sin(angle) * m.size;
+                ctx.beginPath();
+                ctx.arc(x, y, m.size * 0.2, 0, Math.PI * 2);
+                ctx.fillStyle = m.color + '40';
+                ctx.fill();
+                ctx.strokeStyle = m.color + '80';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            // Glow effect
+            ctx.shadowColor = m.color;
+            ctx.shadowBlur = 20;
+            ctx.beginPath();
+            ctx.arc(0, 0, m.size * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = m.color + '20';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.restore();
+        }
+
+        function drawAtom(a) {
+            ctx.save();
+            ctx.translate(a.x, a.y);
+            ctx.rotate(a.rotation);
+
+            // Draw nucleus
+            ctx.beginPath();
+            ctx.arc(0, 0, a.size * 0.15, 0, Math.PI * 2);
+            ctx.fillStyle = a.color + '80';
+            ctx.fill();
+            ctx.strokeStyle = a.color;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw electron orbits
+            for (let i = 0; i < a.electrons; i++) {
+                const radius = a.size * (0.3 + i * 0.25);
+                const tilt = (i / a.electrons) * Math.PI;
+
+                ctx.save();
+                ctx.rotate(tilt);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, radius, radius * 0.3, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = a.color + '30';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                // Draw electron
+                const electronAngle = Date.now() * 0.001 * (1 + i * 0.3) + i * Math.PI;
+                const ex = Math.cos(electronAngle) * radius;
+                const ey = Math.sin(electronAngle) * radius * 0.3;
+                ctx.beginPath();
+                ctx.arc(ex, ey, 4, 0, Math.PI * 2);
+                ctx.fillStyle = a.color;
+                ctx.fill();
+                ctx.shadowColor = a.color;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawDNA(d) {
+            ctx.save();
+            ctx.translate(d.x, d.y);
+
+            const time = Date.now() * 0.001;
+            const strands = 20;
+
+            for (let i = 0; i < strands; i++) {
+                const t = i / strands;
+                const y = (t - 0.5) * d.height;
+                const phase = t * Math.PI * 4 + time * d.rotSpeed * 100 + d.phase;
+                const x1 = Math.sin(phase) * d.width * 0.3;
+                const x2 = Math.sin(phase + Math.PI) * d.width * 0.3;
+
+                // Draw backbone
+                ctx.beginPath();
+                ctx.arc(x1, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = d.color1 + '60';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(x2, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = d.color2 + '60';
+                ctx.fill();
+
+                // Draw connection
+                ctx.beginPath();
+                ctx.moveTo(x1, y);
+                ctx.lineTo(x2, y);
+                ctx.strokeStyle = `rgba(255,255,255,0.1)`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function drawParticle(p) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.opacity;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw particles
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+                drawParticle(p);
+            });
+
+            // Draw DNA
+            dnaStrands.forEach(d => {
+                d.x += d.vx;
+                d.y += d.vy;
+                if (d.x < -d.width) d.x = width + d.width;
+                if (d.x > width + d.width) d.x = -d.width;
+                if (d.y < -d.height) d.y = height + d.height;
+                if (d.y > height + d.height) d.y = -d.height;
+                drawDNA(d);
+            });
+
+            // Draw atoms
+            atoms.forEach(a => {
+                a.x += a.vx;
+                a.y += a.vy;
+                a.rotation += a.rotSpeed;
+                if (a.x < -a.size) a.x = width + a.size;
+                if (a.x > width + a.size) a.x = -a.size;
+                if (a.y < -a.size) a.y = height + a.size;
+                if (a.y > height + a.size) a.y = -a.size;
+                drawAtom(a);
+            });
+
+            // Draw molecules
+            molecules.forEach(m => {
+                m.x += m.vx;
+                m.y += m.vy;
+                m.rotation += m.rotSpeed;
+                if (m.x < -m.size * 2) m.x = width + m.size * 2;
+                if (m.x > width + m.size * 2) m.x = -m.size * 2;
+                if (m.y < -m.size * 2) m.y = height + m.size * 2;
+                if (m.y > height + m.size * 2) m.y = -m.size * 2;
+                drawMolecule(m);
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ===== CSS Particles =====
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = (2 + Math.random() * 4) + 'px';
+            p.style.height = p.style.width;
+            p.style.background = ['#00f0ff', '#00ff88', '#b829dd'][Math.floor(Math.random() * 3)];
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+</html>
